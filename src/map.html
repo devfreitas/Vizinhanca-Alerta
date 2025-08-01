@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Desastres</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/map.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" defer></script>
+    <script src="/js/map.js" defer></script>
+        <script src="/js/telegram.js" defer></script>
+</head>
+<body>
+<div class="chatbot-widget">
+    <div class="chatbot-avatar">
+        <img src="/images/avatar.png" alt="Avatar do ChatBot" id="chatbotTrigger">
+    </div>
+    <div class="chatbot-popup" id="chatbotPopup">
+        <div class="popup-header">
+            <h3>Precisa de ajuda?</h3>
+            <button class="close-popup">&times;</button>
+        </div>
+        <div class="popup-body">
+            <p>Entre em contato com nosso suporte!</p>
+            <div class="contact-options">
+                <a href="https://t.me/HcJRLbot" class="telegram-btn" target="_blank">
+                    <i class="fab fa-telegram"></i> Chat no Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+    <header>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <h1>Vizinhança Alerta</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/index.html"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="map.html"><i class="fas fa-map-marked-alt"></i> Mapa</a></li>
+                <li><a href="/src/alertas.html"><i class="fas fa-bell"></i> Alertas</a></li>
+                <li><a href="/src/recursos.html"><i class="fas fa-info-circle"></i>Recursos</a></li>
+                <li><a href="/src/faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                <li><a href="/src/contato.html"><i class="fas fa-envelope"></i> Contato</a></li>
+                <li><a href="/src/integrantes.html"><i class="fas fa-users"></i> Integrantes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="map-container">
+            <div class="map-controls">
+                <h2>Mapa de Riscos</h2>
+                <div class="map-filters">
+                    <div class="filter-group">
+                        <label for="disasterType">Tipo de Desastre:</label>
+                        <select id="disasterType">
+                            <option value="all">Todos</option>
+                            <option value="flood">Enchentes</option>
+                            <option value="fire">Incêndios</option>
+                            <option value="earthquake">Terremotos</option>
+                            <option value="storm">Tempestades</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="riskLevel">Nível de Risco:</label>
+                        <select id="riskLevel">
+                            <option value="all">Todos</option>
+                            <option value="high">Alto</option>
+                            <option value="medium">Médio</option>
+                            <option value="low">Baixo</option>
+                        </select>
+                    </div>
+                    <button id="applyFilters">Aplicar Filtros</button>
+                    <button id="reportIncident"><i class="fas fa-plus"></i> Reportar Incidente</button>
+                </div>
+            </div>
+            <div id="disasterMap"></div>
+        </section>
+
+        <section class="map-legend">
+            <h3>Legenda do Mapa</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-icon flood"></span>
+                    <span>Enchentes</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon fire"></span>
+                    <span>Incêndios</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon earthquake"></span>
+                    <span>Terremotos</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon storm"></span>
+                    <span>Tempestades</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-icon shelter"></span>
+                    <span>Abrigos</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="incidentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Reportar Incidente</h2>
+            <form id="incidentForm">
+                <div class="form-group">
+                    <label for="incidentType">Tipo de Incidente:</label>
+                    <select id="incidentType" required>
+                        <option value="">Selecione...</option>
+                        <option value="flood">Enchente</option>
+                        <option value="fire">Incêndio</option>
+                        <option value="earthquake">Terremoto/Tremor</option>
+                        <option value="storm">Tempestade/Furacão</option>
+                        <option value="other">Outro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="incidentLocation">Localização (clique no mapa ou digite endereço):</label>
+                    <input type="text" id="incidentLocation" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="incidentSeverity">Gravidade:</label>
+                    <select id="incidentSeverity" required>
+                        <option value="low">Baixa</option>
+                        <option value="medium">Média</option>
+                        <option value="high">Alta</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="incidentDescription">Descrição:</label>
+                    <textarea id="incidentDescription" placeholder="Descreva o incidente"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="incidentPhoto">Foto (opcional):</label>
+                    <input type="file" id="incidentPhoto" accept="image/*">
+                </div>
+                
+                <button type="submit">Enviar Relatório</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Vizinhança Alerta - Sistema de Proteção Comunitária</p>
+        <div class="footer-links">
+            <a href="/src/faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="/src/contato.html"><i class="fas fa-phone-alt"></i> Contato</a>
+            <a href="#"><i class="fas fa-share-alt"></i> Compartilhe</a>
+        </div>
+    </footer>
+</body>
+</html>
