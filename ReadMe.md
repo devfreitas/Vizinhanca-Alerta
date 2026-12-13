@@ -22,9 +22,9 @@ O Vizinhança Alerta foi criado com um propósito claro e urgente: proteger vida
 
 ***Diferenciais***
 
-✔ Multiplataforma: Acessível em celulares antigos via navegador.
+ - Multiplataforma: Acessível em celulares antigos via navegador.
 
-✔ Comunitário: Todos podem contribuir, não apenas órgãos oficiais.
+ - Comunitário: Todos podem contribuir, não apenas órgãos oficiais.
 
 Impacto Real:
 
@@ -68,14 +68,3 @@ Imagine um morador de Petrópolis recebendo um alerta de chuva forte 1h antes do
         │   └── Leonardo.png
         │   └── Rafael.png
         └── README.md
-
-## Integrantes
-RM565290 - João Victor Veronesi 
-
-RM562170 - Leonardo Herrera Sabbatini 
-
-RM563210 - Rafael de Freitas Moraes
-
-## Link do Repositório
-
-https://github.com/JLR-FIAP/GS
